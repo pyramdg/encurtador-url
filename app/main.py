@@ -15,13 +15,14 @@ app = FastAPI(
     description="API de Encurtador de URLs com expiração, redirecionamento ultrarrápido e rastreamento de métricas."
 )
 
-# CORS
+# CORS: never combine wildcard origins with allow_credentials=True
+allow_credentials = "*" not in settings.ALLOWED_ORIGINS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=settings.ALLOWED_ORIGINS,
+    allow_credentials=allow_credentials,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
 
 @app.get("/health", tags=["Health"])
